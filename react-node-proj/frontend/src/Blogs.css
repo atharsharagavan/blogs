@@ -1,0 +1,47 @@
+/* PAGE WRAPPER */
+.blogs-page {
+  font-family: "Inter", sans-serif;
+}
+
+/* HERO SECTION */
+.blogs-hero {
+  text-align: center;
+  padding: 80px 20px;
+
+  background: linear-gradient(135deg, #b12e9f, #c6e031);
+  color: white;
+}
+
+.blogs-hero h1 {
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+
+/* CARDS */
+
+.blog-card {
+  border: 1px solid #f7f5f6;
+  transition: 0.3s ease;
+  border-radius: 6px;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  border-color: black;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+
+.read-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  transition: 0.3s;
+}
+
+.read-btn:hover {
+  background: #0f8575;
+  color: white;
+}

@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap');
+
+.home {
+  font-family: "Inter", sans-serif;
+}
+
+
+
+/* HERO WITH GRADIENT */
+
+.hero {
+  text-align: center;
+  padding: 110px 20px;
+
+  background: linear-gradient(135deg, #e070db, #c0e032);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 46px;
+  letter-spacing: 1px;
+}
+
+.primary-btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+
+  border: none;
+  background: black;
+  color: white;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: white;
+  color: black;
+}
+
+
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #0f0f0f;
+  color: white;
+}
