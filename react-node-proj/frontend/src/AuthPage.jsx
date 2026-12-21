@@ -29,6 +29,7 @@ export default function AuthPage({ mode }) {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not complete your request.");
+      window.dispatchEvent(new Event("blogs:auth-changed"));
       navigate("/");
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
