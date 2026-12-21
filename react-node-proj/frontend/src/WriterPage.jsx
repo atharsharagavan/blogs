@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { upload } from "@vercel/blob/client";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import MarkdownBody from "./MarkdownBody";
 import "./WriterPage.css";
@@ -15,6 +16,7 @@ export default function WriterPage({ dashboard = false }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState(false);
 
   useEffect(() => {
@@ -43,6 +45,27 @@ export default function WriterPage({ dashboard = false }) {
   function update(event) {
     const { name, value } = event.target;
     setPost(current => ({ ...current, [name]: value }));
+  }
+
+  async function uploadCover(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setError("Choose a JPEG, PNG, or WebP image."); return; }
+    if (file.size > 5 * 1024 * 1024) { setError("Cover images must be 5 MB or smaller."); return; }
+    setError("");
+    setNotice("");
+    setUploading(true);
+    try {
+      const fileName = file.name.replace(/[^a-zA-Z0-9_.-]/g, "-").slice(0, 110) || "cover-image";
+      const blob = await upload(`covers/${fileName}`, file, { access: "public", handleUploadUrl: "/api/upload/token" });
+      setPost(current => ({ ...current, cover: blob.url }));
+      setNotice("Cover uploaded. Save or publish the story to apply it.");
+    } catch (err) {
+      setError(err.message || "Could not upload that cover.");
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function save(status) {
@@ -127,7 +150,7 @@ export default function WriterPage({ dashboard = false }) {
               {preview ? <div className="writer-markdown-preview"><MarkdownBody content={post.content || "Your formatted story will appear here."} /></div> : <textarea className="writer-content-input" name="content" value={post.content} onChange={update} placeholder={"Write in Markdown…\n\n# A heading\n\nUse **bold**, *italics*, links, lists, or fenced code blocks."} />}
             </div>
             <div className="writer-side-fields">
-              <label>Cover image URL<input name="cover" type="url" value={post.cover} onChange={update} placeholder="https://…" /></label>
+              <label>Cover image URL<input name="cover" type="url" value={post.cover} onChange={update} placeholder="https://…" /></label>\n              <label className="writer-upload-label">Upload cover image<input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadCover} disabled={uploading} /><small>{uploading ? "Uploading…" : "JPEG, PNG, or WebP · 5 MB max"}</small></label>
               <label>Tags<input name="tags" value={post.tags} onChange={update} placeholder="Writing, Ideas, Life" /><small>Separate tags with commas.</small></label>
             </div>
           </div>
@@ -135,8 +158,8 @@ export default function WriterPage({ dashboard = false }) {
           <div className="writer-actions">
             {id && <button className="writer-delete" type="button" disabled={busy} onClick={() => remove(id)}>Delete story</button>}
             <div className="writer-action-right">
-              <button className="writer-secondary" type="button" disabled={busy} onClick={() => save("draft")}>{busy ? "Saving…" : "Save draft"}</button>
-              <button className="writer-primary" type="button" disabled={busy} onClick={() => save("published")}>{busy ? "Saving…" : post.status === "published" ? "Update story" : "Publish story"} <span>↗</span></button>
+              <button className="writer-secondary" type="button" disabled={busy || uploading} onClick={() => save("draft")}>{busy ? "Saving…" : "Save draft"}</button>
+              <button className="writer-primary" type="button" disabled={busy || uploading} onClick={() => save("published")}>{busy ? "Saving…" : uploading ? "Uploading…" : post.status === "published" ? "Update story" : "Publish story"} <span>↗</span></button>
             </div>
           </div>
         </section>
