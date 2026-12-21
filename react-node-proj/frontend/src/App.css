@@ -26,7 +26,7 @@
   .nav-links, .nav-actions { display: none; }
   .nav-menu-toggle { min-height: 38px; display: inline-flex; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid rgba(209,255,239,.2); border-radius: 10px; background: rgba(178,248,223,.07); color: #d9f5eb; font-size: 11px; cursor: pointer; }
   .mobile-navigation { position: absolute; top: calc(100% + 8px); right: 0; left: 0; z-index: 8; display: grid; gap: 3px; padding: 10px; border-radius: 16px; background: rgba(7,36,37,.96); box-shadow: 0 20px 48px rgba(0,12,16,.34); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
-  .mobile-navigation a, .mobile-navigation button { min-height: 44px; display: flex; align-items: center; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #c3ddd2; text-align: left; text-decoration: none; font: 12px inherit; cursor: pointer; }
+  .mobile-navigation a, .mobile-navigation button { min-height: 44px; display: flex; align-items: center; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #c3ddd2; text-align: left; text-decoration: none; font-size: 12px; font-family: inherit; cursor: pointer; }
   .mobile-navigation a:hover, .mobile-navigation a.active, .mobile-navigation button:hover { background: rgba(177,248,220,.08); color: #effaf5; }
 }
 @media (max-width: 380px) { .brand { gap: 6px; font-size: 12px; } }
