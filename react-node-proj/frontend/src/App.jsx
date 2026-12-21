@@ -3,18 +3,25 @@ import Home from "./Home";
 import Blogs from "./Blogs";
 import Navbar from "./Navbar";
 import BlogDetails from "./BlogDetails";
+import AuthPage from "./AuthPage";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/blog" element={<Blogs />} />
-        <Route path="/blogdetail/:id" element={<BlogDetails />} />
-      </Routes>
+      <div className="app-shell">
+        <div className="ambient ambient-one" aria-hidden="true" />
+        <div className="ambient ambient-two" aria-hidden="true" />
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/blog" element={<Blogs />} />
+          <Route path="/blogdetail/:id" element={<BlogDetails />} />
+          <Route path="/login" element={<AuthPage mode="login" />} />
+          <Route path="/signup" element={<AuthPage mode="signup" />} />
+        </Routes>
+      </div>
     </BrowserRouter>
   );
 }
