@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build frontend --outDir ../dist",
+    "build": "vite build frontend --outDir ../dist --emptyOutDir",
     "dev": "vite frontend",
     "start": "node backend/server.js",
     "seed": "node --env-file=backend/.env backend/seed.js"
