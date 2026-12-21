@@ -7,7 +7,6 @@ export default function BookmarksPage() {
   const [loading, setLoading] = useState(true);
   const [signedOut, setSignedOut] = useState(false);
   const [error, setError] = useState("");
-  const navigate = useNavigate();
 
   useEffect(() => {
     const controller = new AbortController();
