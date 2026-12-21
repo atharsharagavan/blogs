@@ -2,8 +2,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./Home";
 import Blogs from "./Blogs";
 import Navbar from "./Navbar";
-import BlogDetails from "./Blogdetails";
-import 'bootstrap/dist/css/bootstrap.min.css';
+import BlogDetails from "./BlogDetails";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
 
 function App() {
   return (
