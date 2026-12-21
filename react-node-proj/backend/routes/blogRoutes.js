@@ -1,41 +1,28 @@
 import express from "express";
+import mongoose from "mongoose";
 import Blog from "../models/Blog.js";
 
 const router = express.Router();
 
-// Get all blogs
-router.get("/", async (req, res) => {
+router.get("/", async (_req, res) => {
   try {
-    const blogs = await Blog.find().sort({ date: -1 });
-    res.json({
-      blogPost: blogs,
-    });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+    const blogs = await Blog.find().sort({ date: -1 }).lean();
+    return res.json({ blogPost: blogs });
+  } catch {
+    return res.status(503).json({ error: "Blog database is unavailable" });
   }
 });
 
-// Get single blog by ID
 router.get("/:id", async (req, res) => {
-  try {
-    const blog = await Blog.findById(req.params.id);
-    if (!blog) {
-      return res.status(404).json({ error: "Blog not found" });
-    }
-    res.json(blog);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({ error: "Invalid blog ID" });
   }
-});
-
-// Create new blog (optional - for adding blogs via API)
-router.post("/", async (req, res) => {
   try {
-    const blog = new Blog(req.body);
-    await blog.save();
-    res.status(201).json(blog);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+    const blog = await Blog.findById(req.params.id).lean();
+    if (!blog) return res.status(404).json({ error: "Blog not found" });
+    return res.json(blog);
+  } catch {
+    return res.status(503).json({ error: "Blog database is unavailable" });
   }
 });
 
