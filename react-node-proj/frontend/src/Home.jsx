@@ -11,7 +11,7 @@ export default function Home() {
           <p>Read something that stays with you. Share something worth saying.</p>
           <div className="hero-actions">
             <Link className="button-primary glass-button" to="/blog">Explore stories <span aria-hidden="true">↗</span></Link>
-            <Link className="button-secondary" to="/signup">Start writing</Link>
+            <Link className="button-secondary" to="/write">Start writing</Link>
           </div>
         </div>
         <div className="hero-orbit orbit-top" aria-hidden="true" />
