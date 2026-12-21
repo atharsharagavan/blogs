@@ -6,6 +6,8 @@ export default function Blogs() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [activeTag, setActiveTag] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -20,6 +22,15 @@ export default function Blogs() {
     return () => controller.abort();
   }, []);
 
+  const tags = [...new Set(blogs.flatMap(blog => Array.isArray(blog.tags) ? blog.tags : []))].sort((a, b) => a.localeCompare(b));
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleBlogs = blogs.filter(blog => {
+    const values = [blog.title, blog.description, blog.author, ...(blog.tags || [])];
+    const matchesQuery = !normalizedQuery || values.some(value => String(value || "").toLowerCase().includes(normalizedQuery));
+    const matchesTag = !activeTag || (blog.tags || []).some(tag => tag.toLowerCase() === activeTag.toLowerCase());
+    return matchesQuery && matchesTag;
+  });
+
   return (
     <main className="stories-page">
       <section className="stories-heading glass-panel">
@@ -27,12 +38,17 @@ export default function Blogs() {
         <h1>Stories with <em>something to say.</em></h1>
         <p>Browse ideas, lessons, and moments from our writers.</p>
       </section>
+      <section className="stories-tools glass-panel" aria-label="Search and filter stories">
+        <label className="story-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search stories or writers" aria-label="Search stories or writers" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}</label>
+        <div className="story-filter-list"><button className={!activeTag ? "selected" : ""} type="button" onClick={() => setActiveTag("")}>All stories</button>{tags.map(tag => <button className={activeTag === tag ? "selected" : ""} key={tag} type="button" onClick={() => setActiveTag(current => current === tag ? "" : tag)}>{tag}</button>)}</div>
+      </section>
       <section className="stories-content">
         {loading ? <div className="state-panel glass-panel">Loading stories…</div>
           : error ? <div className="state-panel glass-panel" role="alert">{error}</div>
           : blogs.length === 0 ? <div className="state-panel glass-panel">No stories are published yet.</div>
+          : visibleBlogs.length === 0 ? <div className="state-panel glass-panel">No stories match this search.</div>
           : <div className="stories-grid">
-              {blogs.map(blog => (
+              {visibleBlogs.map(blog => (
                 <article className="story-card glass-panel" key={blog._id}>
                   {blog.cover && <img className="story-cover" src={blog.cover} alt="" loading="lazy" />}
                   <div className="story-body">
