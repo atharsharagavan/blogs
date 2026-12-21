@@ -37,7 +37,8 @@ export default function Navbar() {
         <div className="nav-actions">
           {user ? (
             <>
-              <span className="nav-greeting">{user.name}</span>
+              <Link className="nav-login" to="/my-stories">My writing</Link>
+              <Link className="nav-join" to="/write">Write <span aria-hidden="true">↗</span></Link>
               <button className="nav-login" type="button" onClick={logout}>Log out</button>
             </>
           ) : (
