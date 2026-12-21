@@ -17,3 +17,5 @@
 .reading-content { color: #d0e0da; font: 400 16px/1.9 Georgia, "Times New Roman", serif; }
 .reading-content p { margin: 0 0 20px; }
 .reading-panel .markdown-body { font-size: 16px; line-height: 1.9; }
+
+.reading-author-link { color: #a3dfc7; text-decoration: none; } .reading-author-link:hover { color: #e2fff2; text-decoration: underline; text-underline-offset: 3px; }
