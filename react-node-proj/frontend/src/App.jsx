@@ -6,6 +6,7 @@ import BlogDetails from "./BlogDetails";
 import AuthPage from "./AuthPage";
 import WriterPage from "./WriterPage";
 import ProfilePage from "./ProfilePage";
+import BookmarksPage from "./BookmarksPage";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
@@ -27,6 +28,7 @@ function App() {
           <Route path="/my-stories" element={<WriterPage dashboard />} />
           <Route path="/author/:id" element={<ProfilePage />} />
           <Route path="/profile" element={<ProfilePage edit />} />
+          <Route path="/bookmarks" element={<BookmarksPage />} />
         </Routes>
       </div>
     </BrowserRouter>
