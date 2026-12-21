@@ -22,4 +22,3 @@
 @media (max-width: 620px) { .stories-page { width: calc(100% - 28px); padding-top: 44px; } .stories-heading { margin-bottom: 34px; border-radius: 20px; } .stories-grid { grid-template-columns: 1fr; gap: 16px; } .story-cover { height: 190px; } .story-body p { min-height: 0; } }
 
 .story-author-link { color: #a3dfc7; text-decoration: none; } .story-author-link:hover { color: #e2fff2; text-decoration: underline; text-underline-offset: 3px; }
-.reading-author-link { color: #a3dfc7; text-decoration: none; } .reading-author-link:hover { color: #e2fff2; text-decoration: underline; text-underline-offset: 3px; }
