@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import MarkdownBody from "./MarkdownBody";
 import "./BlogDetails.css";
 
 export default function BlogDetails() {
@@ -32,7 +33,7 @@ export default function BlogDetails() {
         <p className="reading-meta">{post.author} <span>·</span> {new Date(post.date).toLocaleDateString()} <span>·</span> {post.readTime}</p>
         <h1>{post.title}</h1>
         <p className="reading-description">{post.description}</p>
-        <div className="reading-content">{post.content.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+        <MarkdownBody content={post.content} />
         {post.tags?.length > 0 && <div className="reading-tags">{post.tags.map(tag => <span key={tag}>{tag}</span>)}</div>}
         <Link className="reading-back" to="/blog">← Back to stories</Link>
       </article>
