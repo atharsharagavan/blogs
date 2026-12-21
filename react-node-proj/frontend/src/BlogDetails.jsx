@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import "./BlogDetails.css";
 
 export default function BlogDetails() {
   const { id } = useParams();
@@ -11,7 +12,7 @@ export default function BlogDetails() {
     const controller = new AbortController();
     fetch(`/api/bloglist/${encodeURIComponent(id)}`, { signal: controller.signal })
       .then(async response => {
-        if (!response.ok) throw new Error(response.status === 404 ? "Blog not found." : "Could not load this blog.");
+        if (!response.ok) throw new Error(response.status === 404 ? "Story not found." : "Could not load this story.");
         return response.json();
       })
       .then(setPost)
@@ -20,20 +21,20 @@ export default function BlogDetails() {
     return () => controller.abort();
   }, [id]);
 
-  if (loading) return <div className="container py-5 text-center">Loading blog...</div>;
-  if (error) return <div className="container py-5 text-center" role="alert">{error}</div>;
-  if (!post) return <div className="container py-5 text-center">Blog not found.</div>;
+  if (loading) return <main className="reading-wrap"><div className="reading-state glass-panel">Loading story…</div></main>;
+  if (error) return <main className="reading-wrap"><div className="reading-state glass-panel" role="alert">{error}</div></main>;
+  if (!post) return <main className="reading-wrap"><div className="reading-state glass-panel">Story not found.</div></main>;
 
   return (
-    <main className="container my-4">
-      {post.cover && <img className="img-fluid rounded-3 w-100 mb-4" src={post.cover} alt="" style={{ maxHeight: 420, objectFit: "cover" }} />}
-      <article className="mx-auto" style={{ maxWidth: 820 }}>
-        <p className="text-muted">{post.author} · {new Date(post.date).toLocaleDateString()} · {post.readTime}</p>
-        <h1 className="display-5 fw-bold">{post.title}</h1>
-        <p className="lead">{post.description}</p>
-        <div className="blog-content">{post.content.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
-        {post.tags?.length > 0 && <div className="mt-4">{post.tags.map(tag => <span key={tag} className="badge bg-primary me-2">#{tag}</span>)}</div>}
-        <Link className="btn btn-outline-dark mt-4" to="/blog">← Back to all blogs</Link>
+    <main className="reading-wrap">
+      {post.cover && <img className="reading-cover" src={post.cover} alt="" />}
+      <article className="reading-panel glass-panel">
+        <p className="reading-meta">{post.author} <span>·</span> {new Date(post.date).toLocaleDateString()} <span>·</span> {post.readTime}</p>
+        <h1>{post.title}</h1>
+        <p className="reading-description">{post.description}</p>
+        <div className="reading-content">{post.content.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+        {post.tags?.length > 0 && <div className="reading-tags">{post.tags.map(tag => <span key={tag}>{tag}</span>)}</div>}
+        <Link className="reading-back" to="/blog">← Back to stories</Link>
       </article>
     </main>
   );
