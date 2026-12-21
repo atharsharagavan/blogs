@@ -1,0 +1,9 @@
+.bookmarks-wrap { width: min(1040px, calc(100% - 40px)); margin: 54px auto 100px; }
+.bookmarks-empty { padding: 38px 26px; border-radius: 20px; color: #afc8be; text-align: center; }
+.bookmarks-empty h1, .bookmarks-empty h2 { margin: 0 0 10px; color: #eff8f4; font: 400 clamp(27px, 5vw, 36px) Georgia, serif; }
+.bookmarks-empty p { margin: 0 0 20px; color: #a8c1b9; font-size: 13px; }
+.bookmarks-empty .writer-primary { margin-top: 16px; }
+.saved-story-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 15px; border-top: 1px solid rgba(197,244,230,.11); }
+.saved-story-actions a, .saved-story-actions button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px; border: 1px solid rgba(185,243,223,.18); border-radius: 10px; background: rgba(177,248,220,.07); color: #c1e9dc; text-decoration: none; font-size: 11px; cursor: pointer; }
+.saved-story-actions button { border-color: rgba(255,165,165,.17); background: rgba(118,40,48,.13); color: #e5a6a4; }
+@media (max-width: 620px) { .bookmarks-wrap { width: calc(100% - 28px); margin-top: 38px; } }
