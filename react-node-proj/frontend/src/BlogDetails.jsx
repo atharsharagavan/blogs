@@ -30,7 +30,7 @@ export default function BlogDetails() {
     <main className="reading-wrap">
       {post.cover && <img className="reading-cover" src={post.cover} alt="" />}
       <article className="reading-panel glass-panel">
-        <p className="reading-meta">{post.author} <span>·</span> {new Date(post.date).toLocaleDateString()} <span>·</span> {post.readTime}</p>
+        <p className="reading-meta">{post.authorId ? <Link className="reading-author-link" to={`/author/${post.authorId}`}>{post.author}</Link> : post.author} <span>·</span> {new Date(post.date).toLocaleDateString()} <span>·</span> {post.readTime}</p>
         <h1>{post.title}</h1>
         <p className="reading-description">{post.description}</p>
         <MarkdownBody content={post.content} />
