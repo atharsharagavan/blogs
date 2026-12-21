@@ -47,5 +47,5 @@ export function clearSessionCookie() {
 export function sessionFromRequest(req) {
   const raw = req.headers.cookie || "";
   const pair = raw.split(";").map(item => item.trim()).find(item => item.startsWith(`${COOKIE_NAME}=`));
-  return pair ? decodeURIComponent(pair.slice(COOKIE_NAME.length + 1)) : null;
+  return pair ? pair.slice(COOKIE_NAME.length + 1) : null;
 }
