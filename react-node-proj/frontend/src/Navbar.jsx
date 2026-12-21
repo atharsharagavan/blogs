@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
   const [user, setUser] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const refreshUser = useCallback(() => {
     fetch("/api/auth/me")
@@ -46,6 +47,21 @@ export default function Navbar() {
             </>
           )}
         </div>
+      <button className="nav-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? "Close" : "Menu"}<span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
+      {menuOpen && <div className="mobile-navigation glass-panel" id="mobile-navigation">
+        <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
+        <NavLink to="/blog" onClick={() => setMenuOpen(false)}>Stories</NavLink>
+        {user ? <>
+          <Link to="/my-stories" onClick={() => setMenuOpen(false)}>My writing</Link>
+          <Link to="/bookmarks" onClick={() => setMenuOpen(false)}>Saved stories</Link>
+          <Link to="/write" onClick={() => setMenuOpen(false)}>Write a story ↗</Link>
+          <Link to="/profile" onClick={() => setMenuOpen(false)}>Profile</Link>
+          <button type="button" onClick={() => { setMenuOpen(false); logout(); }}>Log out</button>
+        </> : <>
+          <Link to="/login" onClick={() => setMenuOpen(false)}>Log in</Link>
+          <Link to="/signup" onClick={() => setMenuOpen(false)}>Create account ↗</Link>
+        </>}
+      </div>}
       </nav>
     </header>
   );
