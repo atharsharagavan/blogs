@@ -2,40 +2,20 @@ import mongoose from "mongoose";
 
 const blogSchema = new mongoose.Schema(
   {
-    title: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    description: {
-      type: String,
-      required: true,
-    },
-    content: {
-      type: String,
-      required: true,
-    },
-    author: {
-      type: String,
-      required: true,
-      default: "Anonymous",
-    },
-    date: {
-      type: Date,
-      default: Date.now,
-    },
-    readTime: {
-      type: String,
-      default: "5 min",
-    },
-    tags: [String],
-    cover: {
-      type: String,
-      default: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1350&q=80",
-    },
+    title: { type: String, required: true, trim: true, maxlength: 180 },
+    description: { type: String, required: true, trim: true, maxlength: 500 },
+    content: { type: String, required: true, maxlength: 100000 },
+    author: { type: String, required: true, default: "Anonymous", trim: true },
+    authorId: { type: mongoose.Schema.Types.ObjectId, ref: "User", index: true },
+    status: { type: String, enum: ["draft", "published"], default: "draft", index: true },
+    publishedAt: { type: Date, default: null },
+    date: { type: Date, default: Date.now },
+    readTime: { type: String, default: "1 min" },
+    tags: { type: [String], default: [] },
+    cover: { type: String, default: "" },
   },
   { timestamps: true }
 );
 
-const Blog = mongoose.model("Blog", blogSchema);
+const Blog = mongoose.models.Blog || mongoose.model("Blog", blogSchema);
 export default Blog;
