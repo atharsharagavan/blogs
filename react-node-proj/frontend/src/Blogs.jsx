@@ -40,7 +40,7 @@ export default function Blogs() {
                     <h2>{blog.title}</h2>
                     <p>{blog.description}</p>
                     <div className="story-footer">
-                      <span>{blog.author} <i>·</i> {blog.readTime}</span>
+                      <span>{blog.authorId ? <Link className="story-author-link" to={`/author/${blog.authorId}`}>{blog.author}</Link> : blog.author} <i>·</i> {blog.readTime}</span>
                       <Link to={`/blogdetail/${blog._id}`} aria-label={`Read ${blog.title}`}>Read story <span aria-hidden="true">↗</span></Link>
                     </div>
                   </div>
