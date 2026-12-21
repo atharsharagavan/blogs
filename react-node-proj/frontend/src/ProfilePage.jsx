@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { upload } from "@vercel/blob/client";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import "./ProfilePage.css";
 
@@ -12,6 +13,7 @@ export default function ProfilePage({ edit = false }) {
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [signedOut, setSignedOut] = useState(false);
 
   useEffect(() => {
@@ -49,6 +51,27 @@ export default function ProfilePage({ edit = false }) {
     setForm(current => ({ ...current, [event.target.name]: event.target.value }));
   }
 
+  async function uploadAvatar(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setError("Choose a JPEG, PNG, or WebP image."); return; }
+    if (file.size > 5 * 1024 * 1024) { setError("Profile images must be 5 MB or smaller."); return; }
+    setError("");
+    setNotice("");
+    setUploading(true);
+    try {
+      const fileName = file.name.replace(/[^a-zA-Z0-9_.-]/g, "-").slice(0, 110) || "profile-image";
+      const blob = await upload(`avatars/${fileName}`, file, { access: "public", handleUploadUrl: "/api/upload/token" });
+      setForm(current => ({ ...current, avatar: blob.url }));
+      setNotice("Image uploaded. Save your profile to apply it.");
+    } catch (err) {
+      setError(err.message || "Could not upload that image.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
   async function save(event) {
     event.preventDefault();
     setError("");
@@ -82,10 +105,10 @@ export default function ProfilePage({ edit = false }) {
       <form className="profile-form glass-panel" onSubmit={save}>
         <label>Name<input name="name" value={form.name} onChange={update} required minLength={2} maxLength={80} /></label>
         <label>Short bio<textarea name="bio" value={form.bio} onChange={update} rows="4" maxLength={500} placeholder="A few words about what you write." /></label>
-        <label>Profile picture URL<input type="url" name="avatar" value={form.avatar} onChange={update} placeholder="https://…" /><small>Use a direct image URL for now.</small></label>
+        <label>Profile picture URL<input type="url" name="avatar" value={form.avatar} onChange={update} placeholder="https://…" /><small>Paste an image URL or upload a file below.</small></label>\n        <label className="profile-upload-label">Upload profile picture<input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadAvatar} disabled={uploading} /><small>{uploading ? "Uploading…" : "JPEG, PNG, or WebP · 5 MB max"}</small></label>
         {error && <p className="profile-error" role="alert">{error}</p>}
         {notice && <p className="profile-success" role="status">{notice}</p>}
-        <div className="profile-form-actions"><button className="writer-secondary" type="button" onClick={() => navigate(-1)}>Cancel</button><button className="writer-primary" type="submit" disabled={busy}>{busy ? "Saving…" : "Save profile"} <span>↗</span></button></div>
+        <div className="profile-form-actions"><button className="writer-secondary" type="button" onClick={() => navigate(-1)}>Cancel</button><button className="writer-primary" type="submit" disabled={busy || uploading}>{busy ? "Saving…" : uploading ? "Uploading…" : "Save profile"} <span>↗</span></button></div>
       </form>
     </main>
   );
