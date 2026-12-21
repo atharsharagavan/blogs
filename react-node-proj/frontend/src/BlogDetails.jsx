@@ -1,120 +1,40 @@
-import React, { useState, useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 
-function BlogDetails() {
+export default function BlogDetails() {
   const { id } = useParams();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchBlogDetails = async () => {
-      try {
-        const response = await fetch(`http://localhost:8080/bloglist/${id}`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch blog details");
-        }
-        const data = await response.json();
-        setPost(data);
-        setLoading(false);
-      } catch (err) {
-        setError(err.message);
-        setLoading(false);
-      }
-    };
-
-    if (id) {
-      fetchBlogDetails();
-    }
+    const controller = new AbortController();
+    fetch(`/api/bloglist/${encodeURIComponent(id)}`, { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error(response.status === 404 ? "Blog not found." : "Could not load this blog.");
+        return response.json();
+      })
+      .then(setPost)
+      .catch(err => { if (err.name !== "AbortError") setError(err.message); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
   }, [id]);
 
-  if (loading) {
-    return <div className="container py-5 text-center"><p>Loading blog details...</p></div>;
-  }
-
-  if (error) {
-    return <div className="container py-5 text-center"><p>Error: {error}</p></div>;
-  }
-
-  if (!post) {
-    return <div className="container py-5 text-center"><p>Blog not found</p></div>;
-  }
+  if (loading) return <div className="container py-5 text-center">Loading blog...</div>;
+  if (error) return <div className="container py-5 text-center" role="alert">{error}</div>;
+  if (!post) return <div className="container py-5 text-center">Blog not found.</div>;
 
   return (
-    <div className="container my-4">
-      <header
-        className="rounded-3 text-white mb-4"
-        style={{ backgroundImage: `url(${post.cover})`, backgroundSize: 'cover', backgroundPosition: 'center', height: '400px' }}
-      >
-        <div className="p-5 h-100 d-flex flex-column justify-content-end">
-          <div className="container">
-            <h1 className="display-6 fw-bold">{post.title}</h1>
-            <div className="text-light small mb-2">
-              <span>{post.author}</span> • <span>{new Date(post.date).toLocaleDateString()}</span> • <span>{post.readTime}</span>
-            </div>
-            <div>
-              <button className="btn btn-outline-light">Share</button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <div className="row">
-        <div className="col-lg-8 mb-4">
-          <div className="card shadow-sm">
-            <div className="card-body">
-              <p className="lead">{post.description}</p>
-
-              <div className="blog-content">
-                {post.content.split('\n\n').map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-
-              {post.tags && post.tags.length > 0 && (
-                <div className="mt-3">
-                  {post.tags.map(tag => (
-                    <Link key={tag} to={`/?tag=${tag}`} className="badge bg-primary text-decoration-none me-2">#{tag}</Link>
-                  ))}
-                </div>
-              )}
-
-              <div className="d-flex align-items-center mt-4 pt-3 border-top">
-                <img src={`https://i.pravatar.cc/96?u=${post.author}`} alt={post.author} className="rounded" style={{width:72,height:72,objectFit:'cover'}} />
-                <div className="ms-3">
-                  <div className="fw-bold">{post.author}</div>
-                  <div className="text-muted small">Content creator and technology enthusiast sharing insights on web development and programming.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside className="col-lg-4">
-          <div className="card mb-3">
-            <div className="card-body">
-              <h5 className="card-title">Related posts</h5>
-              <ul className="list-unstyled mb-0">
-                <li><Link to="/blog">Back to All Blogs</Link></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="card">
-            <div className="card-body">
-              <h5 className="card-title">Subscribe</h5>
-              <p className="small text-muted">Get new posts by email.</p>
-              <form onSubmit={(e) => e.preventDefault()} className="d-flex gap-2">
-                <input aria-label="email" placeholder="you@company.com" className="form-control" />
-                <button className="btn btn-primary">Subscribe</button>
-              </form>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
+    <main className="container my-4">
+      {post.cover && <img className="img-fluid rounded-3 w-100 mb-4" src={post.cover} alt="" style={{ maxHeight: 420, objectFit: "cover" }} />}
+      <article className="mx-auto" style={{ maxWidth: 820 }}>
+        <p className="text-muted">{post.author} · {new Date(post.date).toLocaleDateString()} · {post.readTime}</p>
+        <h1 className="display-5 fw-bold">{post.title}</h1>
+        <p className="lead">{post.description}</p>
+        <div className="blog-content">{post.content.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+        {post.tags?.length > 0 && <div className="mt-4">{post.tags.map(tag => <span key={tag} className="badge bg-primary me-2">#{tag}</span>)}</div>}
+        <Link className="btn btn-outline-dark mt-4" to="/blog">← Back to all blogs</Link>
+      </article>
+    </main>
   );
 }
-
-export default BlogDetails;
- 
