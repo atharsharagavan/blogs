@@ -1,37 +1,17 @@
-import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
-const Home = () => {
-
-  const [blogs, setBlogs] = useState([]);
-
-  useEffect(() => {
-    fetch("http://localhost:5000/api/blogs")
-      .then(res => res.json())
-      .then(data => setBlogs(data.slice(0, 3)));
-  }, []);
-
+export default function Home() {
   return (
-    <div className="home">
-
-      
-
-      {/* HERO SECTION */}
+    <main className="home">
       <section className="hero">
         <h1>MY BLOG</h1>
-        <p>Read powerful stories • Share real thoughts • Build your voice</p>
-
-        
+        <p>Read powerful stories · Share real thoughts · Build your voice</p>
+        <Link className="primary-btn" to="/blog">Explore blogs</Link>
       </section>
-
-      
-      {/* FOOTER */}
       <footer className="footer">
-        <p>© 2026 BLOG HUB • Think • Write • Inspire</p>
+        <p>© 2026 Blog Hub · Think · Write · Inspire</p>
       </footer>
-
-    </div>
+    </main>
   );
-};
-
-export default Home;
+}
