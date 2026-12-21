@@ -50,7 +50,7 @@ export default function Blogs() {
           : <div className="stories-grid">
               {visibleBlogs.map(blog => (
                 <article className="story-card glass-panel" key={blog._id}>
-                  {blog.cover && <img className="story-cover" src={blog.cover} alt="" loading="lazy" />}
+                  {blog.cover && <img className="story-cover" src={blog.cover} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />}
                   <div className="story-body">
                     <div className="story-tags">{blog.tags?.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div>
                     <h2>{blog.title}</h2>
