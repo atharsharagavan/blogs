@@ -3,10 +3,12 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const COOKIE_NAME = "blogs_session";
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 
+export function isSessionConfigured() {
+  return Boolean(process.env.JWT_SECRET && process.env.JWT_SECRET.length >= 32);
+}
 function secret() {
-  const value = process.env.JWT_SECRET;
-  if (!value || value.length < 32) throw new Error("JWT_SECRET must be configured with at least 32 characters");
-  return value;
+  if (!isSessionConfigured()) throw new Error("JWT_SECRET is not configured");
+  return process.env.JWT_SECRET;
 }
 function encode(value) {
   return Buffer.from(value).toString("base64url");
