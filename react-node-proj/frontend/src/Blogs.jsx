@@ -11,7 +11,7 @@ export default function Blogs() {
     const controller = new AbortController();
     fetch("/api/bloglist", { signal: controller.signal })
       .then(async response => {
-        if (!response.ok) throw new Error("Could not load blogs. Check the API and database connection.");
+        if (!response.ok) throw new Error("Could not load stories. Please try again.");
         return response.json();
       })
       .then(data => setBlogs(Array.isArray(data.blogPost) ? data.blogPost : []))
@@ -20,35 +20,33 @@ export default function Blogs() {
     return () => controller.abort();
   }, []);
 
-  if (loading) return <div className="container py-5 text-center"><h5>Loading articles...</h5></div>;
-  if (error) return <div className="container py-5 text-center text-danger" role="alert"><h5>{error}</h5></div>;
-
   return (
-    <main className="blogs-page">
-      <section className="blogs-hero">
-        <h1>Explore Ideas</h1>
-        <p>Real thoughts · Real stories · Real voices</p>
+    <main className="stories-page">
+      <section className="stories-heading glass-panel">
+        <span className="eyebrow"><span className="eyebrow-dot" /> From the community</span>
+        <h1>Stories with <em>something to say.</em></h1>
+        <p>Browse ideas, lessons, and moments from our writers.</p>
       </section>
-      <section className="container py-5">
-        <h2 className="text-center mb-4 fw-bold">Our Blogs</h2>
-        {blogs.length === 0 ? (
-          <p className="text-center text-muted">No posts are published yet.</p>
-        ) : (
-          <div className="row g-4">
-            {blogs.map(blog => (
-              <article className="col-12 col-sm-6 col-md-4" key={blog._id}>
-                <div className="card blog-card h-100">
-                  {blog.cover && <img className="card-img-top" src={blog.cover} alt="" loading="lazy" />}
-                  <div className="card-body">
-                    <h3 className="card-title h5 fw-bold">{blog.title}</h3>
-                    <p className="card-text text-muted">{blog.description}</p>
-                    <Link to={`/blogdetail/${blog._id}`} className="btn read-btn">Read More →</Link>
+      <section className="stories-content">
+        {loading ? <div className="state-panel glass-panel">Loading stories…</div>
+          : error ? <div className="state-panel glass-panel" role="alert">{error}</div>
+          : blogs.length === 0 ? <div className="state-panel glass-panel">No stories are published yet.</div>
+          : <div className="stories-grid">
+              {blogs.map(blog => (
+                <article className="story-card glass-panel" key={blog._id}>
+                  {blog.cover && <img className="story-cover" src={blog.cover} alt="" loading="lazy" />}
+                  <div className="story-body">
+                    <div className="story-tags">{blog.tags?.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div>
+                    <h2>{blog.title}</h2>
+                    <p>{blog.description}</p>
+                    <div className="story-footer">
+                      <span>{blog.author} <i>·</i> {blog.readTime}</span>
+                      <Link to={`/blogdetail/${blog._id}`} aria-label={`Read ${blog.title}`}>Read story <span aria-hidden="true">↗</span></Link>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+                </article>
+              ))}
+            </div>}
       </section>
     </main>
   );
