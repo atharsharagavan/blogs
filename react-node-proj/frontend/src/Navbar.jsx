@@ -1,13 +1,48 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
-function Navbar() {
+export default function Navbar() {
+  const [user, setUser] = useState(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then(response => response.ok ? response.json() : null)
+      .then(data => setUser(data?.user || null))
+      .catch(() => {});
+  }, []);
+
+  async function logout() {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      setUser(null);
+      navigate("/");
+    }
+  }
+
   return (
-    <div style={{ background: "#222", padding: "15px" }}>
-      <Link to="/" style={{ color: "white", marginRight: "20px" }}>Home</Link>
-      <Link to="/blog" style={{ color: "white", marginRight: "20px" }}>Blogs</Link>
-    </div>
-  )
+    <header className="site-header">
+      <nav className="nav-glass" aria-label="Main navigation">
+        <Link className="brand" to="/" aria-label="Open home"><span className="brand-mark">b.</span><span>between</span></Link>
+        <div className="nav-links">
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/blog">Stories</NavLink>
+        </div>
+        <div className="nav-actions">
+          {user ? (
+            <>
+              <span className="nav-greeting">{user.name}</span>
+              <button className="nav-login" type="button" onClick={logout}>Log out</button>
+            </>
+          ) : (
+            <>
+              <Link className="nav-login" to="/login">Log in</Link>
+              <Link className="nav-join" to="/signup">Create account <span aria-hidden="true">↗</span></Link>
+            </>
+          )}
+        </div>
+      </nav>
+    </header>
+  );
 }
-
-export default Navbar
