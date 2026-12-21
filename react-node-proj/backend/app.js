@@ -1,0 +1,12 @@
+import cors from "cors";
+import express from "express";
+import blogRoutes from "./routes/blogRoutes.js";
+
+const app = express();
+
+app.use(cors({ origin: process.env.FRONTEND_ORIGIN || true }));
+app.use(express.json({ limit: "100kb" }));
+app.use("/bloglist", blogRoutes);
+app.get("/health", (_req, res) => res.json({ ok: true }));
+
+export default app;
