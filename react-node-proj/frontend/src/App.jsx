@@ -5,6 +5,7 @@ import Navbar from "./Navbar";
 import BlogDetails from "./BlogDetails";
 import AuthPage from "./AuthPage";
 import WriterPage from "./WriterPage";
+import ProfilePage from "./ProfilePage";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
@@ -24,6 +25,8 @@ function App() {
           <Route path="/write" element={<WriterPage />} />
           <Route path="/write/:id" element={<WriterPage />} />
           <Route path="/my-stories" element={<WriterPage dashboard />} />
+          <Route path="/author/:id" element={<ProfilePage />} />
+          <Route path="/profile" element={<ProfilePage edit />} />
         </Routes>
       </div>
     </BrowserRouter>
