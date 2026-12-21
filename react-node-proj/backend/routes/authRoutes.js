@@ -3,7 +3,7 @@ import { promisify } from "node:util";
 import express from "express";
 import User from "../models/User.js";
 import requireUser from "../auth/requireUser.js";
-import { clearSessionCookie, createSession, sessionCookie } from "../auth/session.js";
+import { clearSessionCookie, createSession, isSessionConfigured, sessionCookie } from "../auth/session.js";
 
 const router = express.Router();
 const scrypt = promisify(scryptCallback);
@@ -26,6 +26,7 @@ function publicUser(user) {
 }
 
 router.post("/register", async (req, res) => {
+  if (!isSessionConfigured()) return res.status(503).json({ error: "Account sign-in is not configured yet" });
   const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
   const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
   const password = req.body?.password;
@@ -37,8 +38,7 @@ router.post("/register", async (req, res) => {
   try {
     const passwordHash = await hashPassword(password);
     const user = await User.create({ name, email, passwordHash });
-    const token = createSession(user._id);
-    res.setHeader("Set-Cookie", sessionCookie(token));
+    res.setHeader("Set-Cookie", sessionCookie(createSession(user._id)));
     return res.status(201).json({ user: publicUser(user) });
   } catch (error) {
     if (error?.code === 11000) return res.status(409).json({ error: "An account with that email already exists" });
@@ -48,6 +48,7 @@ router.post("/register", async (req, res) => {
 });
 
 router.post("/login", async (req, res) => {
+  if (!isSessionConfigured()) return res.status(503).json({ error: "Account sign-in is not configured yet" });
   const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
   const password = req.body?.password;
   if (!emailPattern.test(email) || typeof password !== "string" || password.length > 128) {
