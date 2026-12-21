@@ -1,4 +1,3 @@
-import "dotenv/config";
 import connectDB from "./db.js";
 import Blog from "./models/Blog.js";
 
