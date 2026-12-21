@@ -7,6 +7,7 @@ export default async function connectDB() {
   if (!process.env.MONGO_URI) throw new Error("MONGO_URI is not configured");
   if (!connectionPromise || mongoose.connection.readyState === 0) {
     connectionPromise = mongoose.connect(process.env.MONGO_URI, {
+      dbName: "blogs",
       serverSelectionTimeoutMS: 10000,
     }).catch(error => {
       connectionPromise = undefined;
