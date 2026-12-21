@@ -18,12 +18,8 @@ export default function Navbar() {
   }, [refreshUser]);
 
   async function logout() {
-    try {
-      await fetch("/api/auth/logout", { method: "POST" });
-    } finally {
-      setUser(null);
-      navigate("/");
-    }
+    try { await fetch("/api/auth/logout", { method: "POST" }); }
+    finally { setUser(null); navigate("/"); }
   }
 
   return (
@@ -39,6 +35,7 @@ export default function Navbar() {
             <>
               <Link className="nav-login" to="/my-stories">My writing</Link>
               <Link className="nav-join" to="/write">Write <span aria-hidden="true">↗</span></Link>
+              <Link className="nav-login profile-nav-link" to="/profile">Profile</Link>
               <button className="nav-login" type="button" onClick={logout}>Log out</button>
             </>
           ) : (
