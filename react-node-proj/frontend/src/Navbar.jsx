@@ -1,16 +1,21 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
-
-  useEffect(() => {
+  const refreshUser = useCallback(() => {
     fetch("/api/auth/me")
       .then(response => response.ok ? response.json() : null)
       .then(data => setUser(data?.user || null))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    refreshUser();
+    window.addEventListener("blogs:auth-changed", refreshUser);
+    return () => window.removeEventListener("blogs:auth-changed", refreshUser);
+  }, [refreshUser]);
 
   async function logout() {
     try {
