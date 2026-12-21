@@ -13,3 +13,7 @@
 .reading-back:hover { background: rgba(177,248,220,.14); color: white; }
 .reading-state { padding: 28px; border-radius: 18px; color: #bad0ca; text-align: center; }
 @media (max-width: 600px) { .reading-wrap { margin-top: 36px; } .reading-panel { margin: -15px 8px 0; } .reading-description { font-size: 15px; } .reading-content { font-size: 15px; } }
+
+.reading-content { color: #d0e0da; font: 400 16px/1.9 Georgia, "Times New Roman", serif; }
+.reading-content p { margin: 0 0 20px; }
+.reading-panel .markdown-body { font-size: 16px; line-height: 1.9; }
