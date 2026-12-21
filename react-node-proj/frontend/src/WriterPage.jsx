@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import MarkdownBody from "./MarkdownBody";
 import "./WriterPage.css";
 
 const blank = { title: "", description: "", content: "", cover: "", tags: "", status: "draft" };
@@ -14,6 +15,7 @@ export default function WriterPage({ dashboard = false }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -120,7 +122,10 @@ export default function WriterPage({ dashboard = false }) {
           <div className="writer-fields">
             <label>Title<input name="title" value={post.title} onChange={update} maxLength={180} placeholder="Give your story a title" /></label>
             <label>Short description<textarea name="description" value={post.description} onChange={update} maxLength={500} rows="2" placeholder="A sentence to invite someone in" /></label>
-            <label>Your story<textarea className="writer-content-input" name="content" value={post.content} onChange={update} placeholder="Start writing here. Markdown is welcome." /></label>
+            <div className="writer-story-field">
+              <div className="writer-story-label"><span>Your story</span><div className="writer-editor-tabs"><button className={!preview ? "active" : ""} type="button" onClick={() => setPreview(false)}>Write</button><button className={preview ? "active" : ""} type="button" onClick={() => setPreview(true)}>Preview</button></div></div>
+              {preview ? <div className="writer-markdown-preview"><MarkdownBody content={post.content || "Your formatted story will appear here."} /></div> : <textarea className="writer-content-input" name="content" value={post.content} onChange={update} placeholder={"Write in Markdown…\n\n# A heading\n\nUse **bold**, *italics*, links, lists, or fenced code blocks."} />}
+            </div>
             <div className="writer-side-fields">
               <label>Cover image URL<input name="cover" type="url" value={post.cover} onChange={update} placeholder="https://…" /></label>
               <label>Tags<input name="tags" value={post.tags} onChange={update} placeholder="Writing, Ideas, Life" /><small>Separate tags with commas.</small></label>
